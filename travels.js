@@ -70,9 +70,9 @@
 
   /* Map projection: Mercator, lon -15..25, lat 35.6..55, on a 1000 x 700 sheet (matches travels-map.js) */
   var LON0 = -15, S = 1000 / (40 * Math.PI / 180);
-  function my(lat) { return Math.log(Math.tan(Math.PI / 4 + lat * Math.PI / 360)); }
-  var YT = my(55);
-  function xy(lon, lat) { return [(lon - LON0) * Math.PI / 180 * S, (YT - my(lat)) * S]; }
+  function mercY(lat) { return Math.log(Math.tan(Math.PI / 4 + lat * Math.PI / 360)); }
+  var YT = mercY(55);
+  function xy(lon, lat) { return [(lon - LON0) * Math.PI / 180 * S, (YT - mercY(lat)) * S]; }
 
   /* Draw the sheet */
   var g = '<defs><radialGradient id="vig" cx="50%" cy="45%" r="75%"><stop offset="60%" stop-color="#000" stop-opacity="0"/><stop offset="100%" stop-color="#000" stop-opacity=".65"/></radialGradient>' +
@@ -92,9 +92,9 @@
   var pts = [[1040, 760]].concat(PLACES.map(function (p) { return xy(p.lon, p.lat); }));
   var d = 'M' + pts[0];
   for (var i = 1; i < pts.length; i++) {
-    var a = pts[i - 1], b = pts[i], mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, dx = b[0] - a[0], dy = b[1] - a[1];
+    var a = pts[i - 1], b = pts[i], cx = (a[0] + b[0]) / 2, cy = (a[1] + b[1]) / 2, dx = b[0] - a[0], dy = b[1] - a[1];
     var bend = (i % 2 ? 0.22 : -0.22);
-    d += ' Q' + (mx - dy * bend).toFixed(1) + ',' + (my + dx * bend).toFixed(1) + ' ' + b[0].toFixed(1) + ',' + b[1].toFixed(1);
+    d += ' Q' + (cx - dy * bend).toFixed(1) + ',' + (cy + dx * bend).toFixed(1) + ' ' + b[0].toFixed(1) + ',' + b[1].toFixed(1);
   }
   g += '<path class="tv-route" id="route" d="' + d + '"/><g id="steps"></g>';
   g += '<g id="walker" class="tv-walker"><circle r="13" fill="rgba(201,151,74,.18)"/><circle cy="-9" r="3.2" fill="#F0EDE8"/><path d="M0-5v8l-4 7M0 3l4 7M-5-2l5 1 5-1" stroke="#F0EDE8" stroke-width="2" fill="none" stroke-linecap="round"/></g>';
