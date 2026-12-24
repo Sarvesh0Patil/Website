@@ -1,0 +1,152 @@
+[
+  {
+    "title": "Finite element solver for steel frames",
+    "when": "Feb – Jun 2026 · ETH Zurich",
+    "featured": true,
+    "problem": "Analysing a steel frame by hand took about 1.5 hours per design, which made it slow to compare options.",
+    "what_i_did": "Coded a finite element solver in Python for a 21-degree-of-freedom frame during my ETH Zurich exchange.",
+    "result": "Cut frame analysis from 1.5 hours to under 1 second.",
+    "tech": [
+      "Python",
+      "NumPy",
+      "Finite element method"
+    ],
+    "repo": "",
+    "image": ""
+  },
+  {
+    "title": "Predictive maintenance for a chemical plant",
+    "when": "Oct 2023 · DS203",
+    "featured": true,
+    "problem": "Equipment faults and inefficient settings were hurting plant efficiency and reliability.",
+    "what_i_did": "Cleaned a 200-parameter dataset, handled multicollinearity, and trained a model that flags abnormal vibration early.",
+    "result": "Raised plant efficiency by 4% and enabled condition-based maintenance of critical equipment.",
+    "tech": [
+      "Python",
+      "Predictive modelling",
+      "Data cleaning"
+    ],
+    "repo": "",
+    "image": ""
+  },
+  {
+    "title": "Project Agastya: reusable rocket",
+    "when": "Jul 2023 – Jun 2024 · IIT Bombay Rocket Team",
+    "featured": true,
+    "problem": "The team needed a reusable test rocket to check its motor, avionics and ejection system.",
+    "what_i_did": "Built and tested a passively stabilised rocket, running ANSYS and SolidWorks shear and buckling simulations to balance strength and weight.",
+    "result": "Reached 9,200 ft at Mach 0.74 with under 10% apogee error at 10G acceleration.",
+    "tech": [
+      "ANSYS",
+      "SolidWorks",
+      "Structural analysis"
+    ],
+    "repo": "",
+    "image": ""
+  },
+  {
+    "title": "Flat foot detection hardware",
+    "when": "Mar – Apr 2025 · ME6114",
+    "featured": false,
+    "problem": "Detect flat foot from the way a person walks.",
+    "what_i_did": "Built socks with embedded pressure sensors that capture ground reaction forces, then trained a logistic regression model on 1,000+ gait data points.",
+    "result": "Over 90% prediction accuracy.",
+    "tech": [
+      "Machine learning",
+      "Hardware",
+      "Biomechanics"
+    ],
+    "repo": "",
+    "image": ""
+  },
+  {
+    "title": "Undercarriage and fuselage design",
+    "when": "Jan – Apr 2025 · ME318",
+    "featured": false,
+    "problem": "Design a very light fuselage and undercarriage that can take heavy loads and a hard landing.",
+    "what_i_did": "Designed a 64 g fuselage and wrote a PID control algorithm for actuation using an encoder motor, sensors, a multi-link system and Arduino.",
+    "result": "The 64 g fuselage held 58 kg axially and 32 kg laterally, and survived a 25 m drop.",
+    "tech": [
+      "Control systems",
+      "Arduino",
+      "Structural design"
+    ],
+    "repo": "",
+    "image": ""
+  },
+  {
+    "title": "Navigation and guidance system",
+    "when": "Feb – Apr 2025 · AE686",
+    "featured": false,
+    "problem": "Guide a vehicle onto targets accurately across different scenarios.",
+    "what_i_did": "Combined 3 guidance modules into one pipeline and tuned it over 20+ simulations with the Nelder–Mead method.",
+    "result": "100% success across 4 target scenarios, under 10 m miss distance and 95% terminal accuracy with the impact angle algorithm.",
+    "tech": [
+      "Guidance",
+      "Simulation",
+      "Optimisation"
+    ],
+    "repo": "",
+    "image": ""
+  },
+  {
+    "title": "DRONEacharya: aerial vision rover",
+    "when": "Apr – Aug 2023 · ITSP",
+    "featured": false,
+    "problem": "Collect golf balls automatically across an open field.",
+    "what_i_did": "Built an autonomous rover guided by a drone camera, using OpenCV and TensorFlow for corner and colour detection.",
+    "result": "An autonomous rover that locates golf balls using detection from a drone camera.",
+    "tech": [
+      "OpenCV",
+      "TensorFlow",
+      "Autonomous systems"
+    ],
+    "repo": "",
+    "image": ""
+  },
+  {
+    "title": "Boardlinker: digital boards",
+    "when": "Nov 2023 · ENT603",
+    "featured": false,
+    "problem": "Turn what's written on a board into digital text.",
+    "what_i_did": "Designed a product that turns board writing into digital text with sonar sensors, and ran 20+ customer discovery interviews.",
+    "result": "A Business Model Canvas built from 20+ customer interviews.",
+    "tech": [
+      "Entrepreneurship",
+      "Hardware",
+      "EdTech"
+    ],
+    "repo": "",
+    "image": ""
+  },
+  {
+    "title": "FEA of orthogonal machining",
+    "when": "Apr 2024 · ME230",
+    "featured": false,
+    "problem": "Understand how tool and material choices change cutting behaviour.",
+    "what_i_did": "Ran finite element analysis of stress, strain, chip formation, shear angle and cutting force.",
+    "result": "Pseudocolour maps comparing rake angles and workpiece materials.",
+    "tech": [
+      "FEA",
+      "Machining",
+      "Simulation"
+    ],
+    "repo": "",
+    "image": ""
+  },
+  {
+    "title": "Jenson mechanism analysis",
+    "when": "Mar – Apr 2024 · ME232",
+    "featured": false,
+    "problem": "Check how the Jenson mechanism moves and what forces it carries.",
+    "what_i_did": "Ran kinematic simulation plus static force and dynamic motion analysis, guided by Prof. Amit Singh.",
+    "result": "Results validated with a Python script.",
+    "tech": [
+      "Kinematics",
+      "Dynamics",
+      "Python"
+    ],
+    "repo": "",
+    "image": ""
+  }
+]

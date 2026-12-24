@@ -12,146 +12,181 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Resume — Sarvesh Patil</title>
-<meta name="description" content="Sarvesh Patil's resume — Accenture Strategy & Consulting, IIT Bombay, ETH Zürich, Rocket Corporation, and Cogoport.">
+<meta name="description" content="Sarvesh Patil: Associate Consultant at Accenture Strategy Consulting building agentic AI, former Overall Lead of the IIT Bombay Rocket Team, IIT Bombay and ETH Zurich.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="resume.css">
 </head>
-<body>
+<body class="rv">
 
 <div id="scroll-progress"></div>
 
 <div class="page-section">
-  <div class="resume-hero-strip">
-    <div class="rh-inner">
+
+  <!-- Hero -->
+  <header class="rv-hero">
+    <div class="rv-wrap">
+      <p class="rv-kicker"><span class="rv-badge" aria-hidden="true">C</span> Resume · Sarvesh Patil</p>
+      <h1 class="rv-title">Captained a 50-person rocket team.<br><em>Now building AI for FIS and PepsiCo.</em></h1>
+      <p class="rv-sub">Associate Consultant at Accenture Strategy Consulting, picked for the Catalyst program. IIT Bombay mechanical engineer with a minor in data science, and an ETH Zurich exchange.</p>
+      <div class="rv-actions">
+        <a class="btn-primary" href="contact.html">Book a call</a>
+        <a class="rv-btn" href="https://www.linkedin.com/in/sarvesh-patil-iitbombay" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <button class="rv-btn" id="resumePrint" type="button">Print or save as PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Section bar -->
+  <nav class="rv-bar" aria-label="Resume sections">
+    <div class="rv-wrap rv-bar-in">
+      <a href="#numbers">Numbers</a>
+      <a href="#captain">Captain</a>
+      <a href="#journey">Journey</a>
+      <a href="#projects">Projects</a>
+      <a href="#more">More</a>
+    </div>
+  </nav>
+
+  <!-- Numbers -->
+  <section class="rv-sec" id="numbers">
+    <div class="rv-wrap">
+      <h2 class="rv-h2">The scoreboard</h2>
+      <div class="rv-stats">
+        <article class="rv-stat"><b class="rv-num" data-to="400" data-suffix="+">400+</b><span class="rv-unit">work hours saved a month</span><p>For FIS at Accenture, with agentic AI workflows in disputes and order-to-cash.</p></article>
+        <article class="rv-stat"><b class="rv-num" data-to="50" data-suffix="%">50%</b><span class="rv-unit">launch cost cut</span><p>At The Rocket Corporation, from make-vs-buy and cost analysis of how parts are sourced and made.</p></article>
+        <article class="rv-stat"><b class="rv-num" data-to="50" data-suffix="+">50+</b><span class="rv-unit">students led</span><p>As Overall Lead of the IIT Bombay Rocket Team, across 4 tiers, guided by ISRO scientists.</p></article>
+        <article class="rv-stat"><b class="rv-num" data-to="1" data-prefix="₹" data-suffix="M">₹1M</b><span class="rv-unit">raised in sponsorship</span><p>From ANSYS, SolidWorks and HCL, with a ₹3M+ budget managed over 3 projects.</p></article>
+        <article class="rv-stat"><b class="rv-num" data-to="10000" data-suffix="+">10,000+</b><span class="rv-unit">people reached</span><p>Across 8 outreach events, leading a 10-member volunteer crew.</p></article>
+        <article class="rv-stat"><b class="rv-num" data-to="974" data-prefix="AIR ">AIR 974</b><span class="rv-unit">JEE Advanced</span><p>With 99.7 percentile in JEE Main and 99.91 percentile in MHT-CET.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Captain -->
+  <section class="rv-sec rv-captain" id="captain">
+    <div class="rv-wrap rv-cap-grid">
+      <img class="rv-portrait" src="assets/portrait-full.jpg" alt="Sarvesh Patil" width="700" height="1050" loading="lazy" decoding="async">
       <div>
-        <p class="rh-eye">Curriculum Vitae</p>
-        <h1 class="rh-name">Sarvesh<br><em>Shridhar Patil</em></h1>
-        <p class="rh-role">Management Consultant Associate · Accenture Strategy & Consulting</p>
-        <div class="rh-meta">
-          <span class="meta-pill">📍 Pune, India · Since July 2026</span>
-          <span class="meta-pill">✦ <strong>Technology consulting</strong> · Agentic AI solutions</span>
-          <span class="meta-pill">🎓 <strong>CPI 9.1</strong> · IIT Bombay</span>
-          <span class="meta-pill">🚀 <strong>Structural Lead</strong> · Rocket Corp, Austria</span>
-          <span class="meta-pill">🏔️ <strong>ETH Zürich</strong> Exchange 2026</span>
-          <span class="meta-pill">📊 DS Minor · CMInDS · CFA L1 Candidate</span>
-        </div>
+        <p class="rv-eyebrow">Overall Lead · IIT Bombay Rocket Team · Apr 2025 – Apr 2026</p>
+        <h2 class="rv-cap-word">Captain.</h2>
+        <p class="rv-cap-lead">I ran an interdisciplinary team of 50+ students building high-powered rockets, from yearly planning and sponsorship to launch day.</p>
       </div>
-      <div class="rh-stats-right">
-        <div><span class="big-stat-num">9.78</span><span class="big-stat-label">Best SPI</span></div>
-        <div><span class="big-stat-num">AIR 974</span><span class="big-stat-label">JEE Advanced</span></div>
+      <ul class="rv-cap-list">
+        <li><b>50+</b><span>students across 4 tiers in design and manufacturing</span></li>
+        <li><b>₹3M+</b><span>budget managed over 3 projects</span></li>
+        <li><b>4 + 2</b><span>test launches and competition flights run as Airframe &amp; Recovery Head</span></li>
+        <li><b>60%</b><span>faster manufacturing cycle from standardised, automated machining</span></li>
+        <li><b>First</b><span>among India's student teams to work on active fin control rockets</span></li>
+      </ul>
+    </div>
+
+    <!-- Spaceport card with rocket -->
+    <div class="rv-wrap">
+      <article class="rv-launch" id="launch">
+        <div class="rv-launch-txt">
+          <p class="rv-eyebrow">Spaceport America Cup · New Mexico, USA · June 2024</p>
+          <h3 class="rv-launch-h"><span>2nd</span> in India.<br><span>19th</span> in the world.</h3>
+          <p>Represented India at the world's largest intercollegiate rocketry competition: 10,000 ft commercial motor category, 35th of 150+ teams overall. Co-authored the technical report on the rocket's variable drag mechanism.</p>
+        </div>
+        <div class="rv-pad" aria-hidden="true">
+          <div class="rv-rocket" id="rocket">
+            <svg viewBox="0 0 40 110" width="44" height="121">
+              <path d="M20 2C29 14 32 30 32 52v34H8V52C8 30 11 14 20 2Z" fill="#F0EDE8"/>
+              <path d="M20 2C25 9 28 18 29.5 28h-19C12 18 15 9 20 2Z" fill="#C9974A"/>
+              <circle cx="20" cy="44" r="5" fill="#0A0806" stroke="#C9974A" stroke-width="2"/>
+              <path d="M8 66 0 90h8Zm24 0 8 24h-8Z" fill="#C9974A"/>
+              <rect x="15" y="86" width="10" height="6" fill="#5C5955"/>
+            </svg>
+            <span class="rv-flame"></span>
+          </div>
+          <span class="rv-smoke"></span>
+          <span class="rv-ground"></span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Journey -->
+  <section class="rv-sec" id="journey">
+    <div class="rv-wrap">
+      <h2 class="rv-h2">The journey</h2>
+      <ol class="rv-time">
+        <li class="rv-step">
+          <span class="rv-when">2022 – 2026</span>
+          <h3>IIT Bombay</h3>
+          <p class="rv-role">B.Tech, Mechanical Engineering · Minor in Data Science · CGPA 9.09</p>
+          <p>SPI of 9.78 and 9.50 in consecutive semesters, with 1 AP and 18 AA grades.</p>
+        </li>
+        <li class="rv-step">
+          <span class="rv-when">Jul 2023 – Apr 2026</span>
+          <h3>IIT Bombay Rocket Team</h3>
+          <p class="rv-role">Project Agastya, then Airframe &amp; Recovery Head, then Overall Lead</p>
+          <p>Our reusable rocket reached 9,200 ft at Mach 0.74 with under 10% apogee error.</p>
+        </li>
+        <li class="rv-step">
+          <span class="rv-when">May – Jul 2025</span>
+          <h3>Cogoport</h3>
+          <p class="rv-role">Data Analyst Intern</p>
+          <p>Cut marketing's lead-shortlisting time by 20% with one RFM score built from 4M+ records, and reclaimed 3 hours a week per user with a FastAPI backend for agentic calls and mail pipelines.</p>
+        </li>
+        <li class="rv-step">
+          <span class="rv-when">Aug 2025 – Jul 2026</span>
+          <h3>The Rocket Corporation GmbH</h3>
+          <p class="rv-role">Structural Lead</p>
+          <p>Led structural design of a 120 m heavy reusable rocket with a 50-ton payload to low Earth orbit, cut launch cost 50%, and brought structural mass factor error under 3%.</p>
+        </li>
+        <li class="rv-step">
+          <span class="rv-when">Feb – Jun 2026</span>
+          <h3>ETH Zurich, Switzerland</h3>
+          <p class="rv-role">Semester exchange · grade 5.15 / 6</p>
+          <p>Won 2 merit scholarships, from the Heyning-Roelli Foundation and ETH Zurich, and travelled across 7 countries.</p>
+        </li>
+        <li class="rv-step rv-now">
+          <span class="rv-when">Aug 2026 – now</span>
+          <h3>Accenture Strategy Consulting</h3>
+          <p class="rv-role">Associate Consultant · Catalyst program, top 80 of 500+ IIT and IIM hires</p>
+          <p>For FIS: saving 400+ work hours a month, doubling contract valuation throughput per analyst, and cutting dispute reporting lag from 2 weeks to real time. For PepsiCo: designing an agentic AI solution to migrate legacy product master data.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Projects: cards come from projects.json -->
+  <section class="rv-sec" id="projects">
+    <div class="rv-wrap">
+      <h2 class="rv-h2">Projects</h2>
+      <div class="rv-projects" id="projectList"><p class="rv-muted">Loading projects…</p></div>
+    </div>
+  </section>
+
+  <!-- More -->
+  <section class="rv-sec" id="more">
+    <div class="rv-wrap rv-more">
+      <div>
+        <h3>Wins</h3>
+        <ul>
+          <li>NCC Cultural Champion 2022–23, 1st place for Bravo's overall victory</li>
+          <li>Top 55 in the Tower Research Data Challenge</li>
+          <li>Completed the McKinsey.org Forward Program</li>
+          <li>Cleared NTSE (top 200) and KVPY SX</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Giving back</h3>
+        <ul>
+          <li>NCC Puneet Sagar Abhiyan drives, clearing plastic from beaches and water bodies</li>
+          <li>Led a 10-member volunteer crew across 8 outreach events</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Tools</h3>
+        <p class="rv-tags"><span>Python</span><span>FastAPI</span><span>TensorFlow</span><span>MATLAB</span><span>ANSYS</span><span>SolidWorks</span></p>
       </div>
     </div>
-  </div>
-
-  <div class="stats-bar">
-    <div class="sp"><span class="sp-num">9.1</span><span class="sp-label">Current CPI</span></div>
-    <div class="sp"><span class="sp-num">99.7%</span><span class="sp-label">JEE Mains</span></div>
-    <div class="sp"><span class="sp-num">19 AA/AP</span><span class="sp-label">Top Grades</span></div>
-    <div class="sp"><span class="sp-num">150+</span><span class="sp-label">Teams beaten</span></div>
-    <div class="sp"><span class="sp-num">₹3M+</span><span class="sp-label">Budget managed</span></div>
-    <div class="sp"><span class="sp-num">₹1M+</span><span class="sp-label">Sponsorships</span></div>
-  </div>
-
-  <div class="resume-page-inner">
-    <div class="resume-two-col">
-      <!-- Sidebar -->
-      <aside class="res-sidebar">
-        <nav class="res-sidebar-nav" aria-label="Resume sections">
-          <a class="res-sidebar-link rs-active" href="#res-edu"><span class="sdot"></span>Education</a>
-          <a class="res-sidebar-link" href="#res-exp"><span class="sdot"></span>Experience</a>
-          <a class="res-sidebar-link" href="#res-tech"><span class="sdot"></span>Technical</a>
-          <a class="res-sidebar-link" href="#res-proj"><span class="sdot"></span>Projects</a>
-          <a class="res-sidebar-link" href="#res-skills"><span class="sdot"></span>Skills</a>
-          <a class="res-sidebar-link" href="#res-lead"><span class="sdot"></span>Leadership</a>
-          <a class="res-sidebar-link" href="#res-extra"><span class="sdot"></span>Extracurriculars</a>
-        </nav>
-        <button class="res-dl" id="resumePrint" type="button">Print or save as PDF</button>
-        <div class="tag-cloud-wrap">
-          <span class="tag-cloud-label">Tech Stack</span>
-          <div class="tag-cloud">
-            <span class="tc-tag">Python</span><span class="tc-tag">C++</span><span class="tc-tag">MATLAB</span><span class="tc-tag">SolidWorks</span><span class="tc-tag">ANSYS</span><span class="tc-tag">AutoCAD</span><span class="tc-tag">TensorFlow</span><span class="tc-tag">FastAPI</span><span class="tc-tag">OpenCV</span><span class="tc-tag">LaTeX</span><span class="tc-tag">Abaqus</span><span class="tc-tag">Arduino</span>
-          </div>
-        </div>
-      </aside>
-
-      <!-- Main -->
-      <main>
-        <!-- Education -->
-        <section class="res-section reveal" id="res-edu">
-          <div class="sec-head"><span class="sec-head-label">🎓 Education</span><div class="sec-head-line"></div></div>
-          <div class="timeline">
-            <div class="tl-item"><div class="tl-dot"></div><div class="tl-card"><div class="tl-accent" style="background:var(--gold)"></div><div class="tl-header"><div class="tl-title">B.Tech — Mechanical Engineering</div><span class="tl-badge b-gold">2022 – 2026</span></div><div class="tl-org">Indian Institute of Technology Bombay · Mumbai, India</div><div class="tl-bullets"><div class="tl-bullet"><strong>CPI: 9.1</strong> · Core 186 | Total 204 credits</div><div class="tl-bullet">SPI of <strong>9.78 & 9.50</strong> in consecutive semesters; 1 AP + 18 AA grades over 6 semesters</div><div class="tl-bullet">Pursuing <strong>DS Minor</strong> by CMInDS · <strong>CFA Level 1</strong> candidate</div></div></div></div>
-            <div class="tl-item"><div class="tl-dot" style="background:var(--blue)"></div><div class="tl-card"><div class="tl-accent" style="background:var(--blue)"></div><div class="tl-header"><div class="tl-title">Semester Exchange</div><span class="tl-badge b-blue">2026</span></div><div class="tl-org">ETH Zürich · Zürich, Switzerland</div><div class="tl-bullets"><div class="tl-bullet">Selected for competitive international exchange at one of Europe's top engineering universities</div></div></div></div>
-            <div class="tl-item"><div class="tl-dot" style="background:var(--ink3)"></div><div class="tl-card"><div class="tl-accent" style="background:var(--ink3)"></div><div class="tl-header"><div class="tl-title">HSC — Maharashtra Board</div><span class="tl-badge b-gray">2022</span></div><div class="tl-org">Chh. Shahu Jr. College, Satara</div><div class="tl-bullets"><div class="tl-bullet"><strong>88.83%</strong> · AIR 974 JEE Advanced · <strong>99.7%ile</strong> JEE Mains · 99.91%ile MHT-CET</div><div class="tl-bullet">NTSE top 200 · KVPY SX top ranks</div></div></div></div>
-            <div class="tl-item"><div class="tl-dot" style="background:var(--ink3)"></div><div class="tl-card"><div class="tl-accent" style="background:var(--ink3)"></div><div class="tl-header"><div class="tl-title">SSC — Maharashtra Board</div><span class="tl-badge b-gray">2020</span></div><div class="tl-org">New English School, Satara</div><div class="tl-bullets"><div class="tl-bullet"><strong>99.60%</strong> · Certificate of merit NFLAT by RBI · A grade Drawing Grade Exam</div></div></div></div>
-          </div>
-        </section>
-
-        <!-- Experience -->
-        <section class="res-section reveal" id="res-exp">
-          <div class="sec-head"><span class="sec-head-label">💼 Professional Experience</span><div class="sec-head-line"></div></div>
-          <div class="timeline">
-            <div class="tl-item"><div class="tl-dot" style="background:var(--gold)"></div><div class="tl-card"><div class="tl-accent" style="background:var(--gold)"></div><div class="tl-header"><div class="tl-title">Management Consultant Associate</div><span class="tl-badge b-blue">Jul 2026 – Present</span></div><div class="tl-org">Accenture Strategy & Consulting · Pune, India</div><div class="tl-sub">Technology consulting with a focus on Agentic AI solutions.</div><div class="tl-bullets"><div class="tl-bullet">Managing end-to-end client transformation projects.</div><div class="tl-bullet">Improving process speed by <strong>100%</strong>.</div></div></div></div>
-            <div class="tl-item"><div class="tl-dot" style="background:var(--red)"></div><div class="tl-card"><div class="tl-accent" style="background:var(--red)"></div><div class="tl-header"><div class="tl-title">Structural Lead</div><span class="tl-badge b-red">Feb 2025 – Present</span></div><div class="tl-org">The Rocket Corporation GmbH · Austria 🇦🇹</div><div class="tl-sub">Building the first heavy reusable rocket with 50 ton LEO payload capacity.</div><div class="tl-bullets"><div class="tl-bullet">Led structural design of a <strong>120 m tall heavy reusable rocket</strong> through stress analysis & aerodynamics</div><div class="tl-bullet">Reduced structural mass factor error to <strong>&lt;3%</strong> via empirical analysis & linear regression</div><div class="tl-bullet">Driving <strong>50% launch cost reduction</strong> through financial analysis of component procurement</div></div></div></div>
-            <div class="tl-item"><div class="tl-dot" style="background:var(--green)"></div><div class="tl-card"><div class="tl-accent" style="background:var(--green)"></div><div class="tl-header"><div class="tl-title">Data Analyst</div><span class="tl-badge b-green">Jun – Jul 2025</span></div><div class="tl-org">Cogoport Private Limited · India 🇮🇳</div><div class="tl-sub">Digital shipment platform for international freight and logistics.</div><div class="tl-bullets"><div class="tl-bullet">Analyzed <strong>4M+ shipment records</strong> for RFM segmentation improving customer targeting</div><div class="tl-bullet">Saved <strong>3 hrs/week per user</strong> with FastAPI-based backend for agentic calls & mail pipelines</div><div class="tl-bullet">Boosted outreach effectiveness by <strong>5%</strong> via Lusha API integration</div></div></div></div>
-          </div>
-        </section>
-
-        <!-- Technical -->
-        <section class="res-section reveal" id="res-tech">
-          <div class="sec-head"><span class="sec-head-label">🚀 Technical Experience</span><div class="sec-head-line"></div></div>
-          <div class="timeline">
-            <div class="tl-item"><div class="tl-dot"></div><div class="tl-card"><div class="tl-accent" style="background:var(--gold)"></div><div class="tl-header"><div class="tl-title">Spaceport America Cup 2024</div><span class="tl-badge b-gold">Jun 2024 · USA 🇺🇸</span></div><div class="tl-sub">World's largest intercollegiate rocketry competition — 150+ teams globally.</div><div class="tl-bullets"><div class="tl-bullet"><strong>2nd nationally · 19th globally</strong> in 10K ft category · 35th overall among 150+ teams</div><div class="tl-bullet">Co-authored <strong>70-page technical report</strong> · Engaged 6000+ rocketeers at ESRA conference</div></div></div></div>
-            <div class="tl-item"><div class="tl-dot"></div><div class="tl-card"><div class="tl-accent" style="background:var(--gold)"></div><div class="tl-header"><div class="tl-title">Project Agastya — Airframe & Recovery</div><span class="tl-badge b-gold">Jul 2023 – Jun 2024</span></div><div class="tl-org">IIT Bombay Rocket Team</div><div class="tl-sub">Soared to 9,200 ft at Mach 0.74, &lt;10% apogee error under 10G acceleration.</div><div class="tl-bullets"><div class="tl-bullet">Reusable rocket with passive stabilisation; ANSYS & SolidWorks simulations for shear stress and buckling</div></div></div></div>
-          </div>
-        </section>
-
-        <!-- Projects -->
-        <section class="res-section reveal" id="res-proj">
-          <div class="sec-head"><span class="sec-head-label">🔬 Key Projects</span><div class="sec-head-line"></div></div>
-          <div class="timeline">
-            <div class="tl-item"><div class="tl-dot" style="background:var(--blue)"></div><div class="tl-card"><div class="tl-accent" style="background:var(--blue)"></div><div class="tl-header"><div class="tl-title">Flat Foot Detection Hardware</div><span class="tl-badge b-blue">Mar–Apr 2025 · ME6114</span></div><div class="tl-bullets"><div class="tl-bullet"><strong>90%+ prediction accuracy</strong> via logistic regression on 1000+ biomechanical gait data-points</div></div></div></div>
-            <div class="tl-item"><div class="tl-dot" style="background:var(--blue)"></div><div class="tl-card"><div class="tl-accent" style="background:var(--blue)"></div><div class="tl-header"><div class="tl-title">Undercarriage & Fuselage Design</div><span class="tl-badge b-blue">Jan–Apr 2025 · ME318</span></div><div class="tl-bullets"><div class="tl-bullet">64 g fuselage sustaining <strong>58 kg axial</strong> + 32 kg lateral load, 25 m drop impact resistance</div><div class="tl-bullet"><strong>PID control algorithm</strong> for precise actuation via encoder motor, multi-link system & Arduino</div></div></div></div>
-            <div class="tl-item"><div class="tl-dot" style="background:var(--blue)"></div><div class="tl-card"><div class="tl-accent" style="background:var(--blue)"></div><div class="tl-header"><div class="tl-title">Navigation & Guidance System</div><span class="tl-badge b-blue">Feb–Apr 2025 · AE686</span></div><div class="tl-bullets"><div class="tl-bullet"><strong>100% success</strong> across 4 target scenarios · &lt;10 m miss distance, 95% terminal accuracy</div><div class="tl-bullet">20+ simulations optimized via <strong>Nelder–Mead</strong> method</div></div></div></div>
-            <div class="tl-item"><div class="tl-dot" style="background:var(--blue)"></div><div class="tl-card"><div class="tl-accent" style="background:var(--blue)"></div><div class="tl-header"><div class="tl-title">Predictive Maintenance — Chemical Plant</div><span class="tl-badge b-blue">Oct 2023 · DS203</span></div><div class="tl-bullets"><div class="tl-bullet">200-parameter dataset · triggered critical alarms · <strong>4% plant efficiency gain</strong></div></div></div></div>
-          </div>
-        </section>
-
-        <!-- Skills -->
-        <section class="res-section reveal" id="res-skills">
-          <div class="sec-head"><span class="sec-head-label">💻 Technical Skills</span><div class="sec-head-line"></div></div>
-          <div class="skills-grid">
-            <div class="skill-group"><div class="skill-group-label">🐍 Programming</div><div class="lang-chips"><span class="lang-chip">Python</span><span class="lang-chip">C++/C</span><span class="lang-chip">MATLAB</span><span class="lang-chip">LaTeX</span></div></div>
-            <div class="skill-group"><div class="skill-group-label">📦 Libraries</div><div class="lang-chips"><span class="lang-chip">NumPy</span><span class="lang-chip">Pandas</span><span class="lang-chip">TensorFlow</span><span class="lang-chip">FastAPI</span><span class="lang-chip">OpenCV</span><span class="lang-chip">Matplotlib</span></div></div>
-            <div class="skill-group"><div class="skill-group-label">🛠️ Engineering Software</div><div class="lang-chips"><span class="lang-chip">SolidWorks</span><span class="lang-chip">ANSYS</span><span class="lang-chip">AutoCAD</span><span class="lang-chip">Abaqus</span><span class="lang-chip">Adams</span><span class="lang-chip">OpenRocket</span></div></div>
-            <div class="skill-group"><div class="skill-group-label">📊 Proficiency</div><div class="skill-items"><div class="skill-item"><span class="skill-name">Structural Analysis</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:92%"></div></div><span class="skill-pct">92%</span></div><div class="skill-item"><span class="skill-name">Data Science / ML</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:82%"></div></div><span class="skill-pct">82%</span></div><div class="skill-item"><span class="skill-name">CAD & Simulation</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:88%"></div></div><span class="skill-pct">88%</span></div></div></div>
-          </div>
-        </section>
-
-        <!-- Leadership -->
-        <section class="res-section reveal" id="res-lead">
-          <div class="sec-head"><span class="sec-head-label">🏆 Leadership</span><div class="sec-head-line"></div></div>
-          <div class="timeline">
-            <div class="tl-item"><div class="tl-dot"></div><div class="tl-card"><div class="tl-accent" style="background:var(--gold)"></div><div class="tl-header"><div class="tl-title">Overall Leader — IIT Bombay Rocket Team</div><span class="tl-badge b-gold">Jun 2025 – Present</span></div><div class="tl-sub">Interdisciplinary team of 50+ students, guided by ISRO scientists.</div><div class="tl-bullets"><div class="tl-bullet">Secured <strong>₹1M+ sponsorships</strong> from ANSYS, SolidWorks, HCL · Managed <strong>₹3M+ budget</strong></div><div class="tl-bullet">Directed events with <strong>1000+ attendees</strong> · Advanced active fin control rocket development</div></div></div></div>
-            <div class="tl-item"><div class="tl-dot"></div><div class="tl-card"><div class="tl-accent" style="background:var(--gold)"></div><div class="tl-header"><div class="tl-title">Subsystem Head — Airframe & Recovery</div><span class="tl-badge b-gold">Aug 2024 – May 2025</span></div><div class="tl-bullets"><div class="tl-bullet">Spearheaded <strong>10+ member team</strong> · <strong>4 test launches + 2 competition flights</strong></div><div class="tl-bullet">Increased trajectory accuracy by <strong>20%</strong> · Reduced manufacturing time by <strong>60%</strong></div></div></div></div>
-          </div>
-        </section>
-
-        <!-- Extracurriculars -->
-        <section class="res-section reveal" id="res-extra">
-          <div class="sec-head"><span class="sec-head-label">🌟 Extracurriculars</span><div class="sec-head-line"></div></div>
-          <div class="extra-grid">
-            <div class="extra-card"><div class="extra-category" style="color:var(--blue)">🏊 Sports</div><div class="extra-items"><div class="extra-item">4+ district-level swimming medals · 2 km sea swim at Malvan Khadi</div><div class="extra-item">Gold — 50m medley relay · Silver — water polo (general championship)</div></div></div>
-            <div class="extra-card"><div class="extra-category" style="color:var(--red)">🎭 NCC & Cultural</div><div class="extra-items"><div class="extra-item">NCC Cultural Champion 2022–23 · 1st place, Bravo victory</div><div class="extra-item">Street plays on mental health & women empowerment · 'B' certificate, Ministry of Defence</div></div></div>
-            <div class="extra-card"><div class="extra-category" style="color:var(--green)">🏅 Competitions</div><div class="extra-items"><div class="extra-item">Top 55 — Tower Research Capital Annual Data Challenge</div><div class="extra-item">NTSE top 200 · KVPY SX top all-India rank</div></div></div>
-            <div class="extra-card"><div class="extra-category" style="color:var(--gold)">📺 Content</div><div class="extra-items"><div class="extra-item">YouTube channel guiding students on competitive exams & mental support</div><div class="extra-item">Puneet Sagar Abhiyan volunteer — beach & water source cleanup</div></div></div>
-          </div>
-        </section>
-      </main>
-    </div>
-  </div>
+  </section>
 
   <footer>
     <div class="footer-logo">Sarvesh Patil</div>
@@ -161,10 +196,11 @@
       <a href="resources.html">Resources</a>
       <a href="contact.html">Contact</a>
     </div>
-    <div class="footer-copy">© 2025 · IIT Bombay · ETH Zürich</div>
+    <div class="footer-copy">© 2027 · India</div>
   </footer>
 </div><!-- end page -->
 
 <script src="nav.js"></script>
+<script src="resume.js"></script>
 </body>
 </html>
