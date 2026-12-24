@@ -1,0 +1,66 @@
+/* projects.css: styles for projects.html only */
+.pj{--card:#1C1917;--line:rgba(255,255,255,.09)}
+.pj *{min-width:0}
+.pj-wrap{max-width:1180px;margin:0 auto;padding:0 clamp(1.1rem,4vw,3rem)}
+.pj-hero{background:radial-gradient(110% 90% at 90% 0%,#2B2115 0%,var(--dark-section) 60%);padding:clamp(3rem,8vw,6rem) 0 clamp(2.5rem,6vw,4rem);border-bottom:1px solid var(--line)}
+.pj-kicker{font-size:.82rem;color:var(--gold);margin:0 0 1rem}
+.pj-title{font:400 clamp(2.6rem,7vw,5rem)/1 var(--serif);margin:0;color:var(--ink)}
+.pj-title em{color:var(--gold);font-style:italic}
+.pj-sub{color:var(--ink2);font-size:clamp(1rem,1.5vw,1.1rem);line-height:1.6;max-width:56ch;margin:1.3rem 0 0}
+.pj-sec{padding:clamp(3rem,7vw,5rem) 0}
+.pj-h2{font:400 clamp(2rem,4.4vw,3rem)/1.05 var(--serif);margin:0 0 2rem;color:var(--ink)}
+.pj-muted{color:var(--ink2)}
+
+/* flip cards */
+.pj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:1rem}
+.pj-card{position:relative;height:340px;perspective:1200px}
+.pj-inner{position:relative;height:100%;transform-style:preserve-3d;transition:transform .7s var(--ease)}
+.pj-card.flip .pj-inner{transform:rotateY(180deg)}
+@media(hover:hover){.pj-card:hover .pj-inner{transform:rotateY(180deg)}.pj-flip{pointer-events:none}}
+.pj-card:focus-within .pj-inner{transform:rotateY(180deg)}
+.pj-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:20px;border:1px solid var(--line);padding:1.5rem;display:flex;flex-direction:column;gap:.7rem;overflow:hidden}
+.pj-front{background:linear-gradient(160deg,#211C15,var(--card))}
+.pj-front img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.28}
+.pj-front>*{position:relative}
+.pj-num{font:600 2.6rem/1 var(--sans);color:rgba(201,151,74,.35)}
+.pj-front h3{font:600 1.35rem/1.25 var(--sans);margin:auto 0 0;color:var(--ink)}
+.pj-when{font-size:.82rem;color:var(--ink2);margin:0}
+.pj-hint{font-size:.78rem;color:var(--gold)}
+.pj-back{background:var(--dark-section);transform:rotateY(180deg);border-color:rgba(201,151,74,.4)}
+.pj-back dl{margin:0;display:grid;gap:.45rem}
+.pj-back dt{font-size:.72rem;color:var(--gold)}
+.pj-back dd{margin:0;color:var(--ink2);font-size:.86rem;line-height:1.45}
+.pj-back .pj-res{color:var(--ink)}
+.pj-links{margin-top:auto;display:flex;gap:1rem;flex-wrap:wrap}
+.pj-links a{color:var(--gold);font-size:.86rem;text-decoration:none}
+.pj-links a:hover,.pj-links a:focus-visible{text-decoration:underline}
+.pj-tags{display:flex;flex-wrap:wrap;gap:.35rem;margin:0}
+.pj-tags span{font-size:.72rem;padding:4px 10px;border:1px solid var(--line);border-radius:100px;color:var(--ink2)}
+.pj-flip{position:absolute;inset:0;z-index:2;background:none;border:0;border-radius:20px;cursor:pointer}
+.pj-flip:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.pj-card.flip .pj-flip{inset:0 0 auto auto;width:44px;height:44px}
+
+/* case studies */
+.pj-stories{background:var(--dark-section);border-top:1px solid var(--line)}
+.pj-story{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:2rem;padding:2.2rem 0;border-top:1px solid var(--line);scroll-margin-top:90px}
+.pj-story:first-of-type{border-top:0}
+.pj-story h3{font:400 1.8rem/1.1 var(--serif);margin:0 0 .4rem;color:var(--ink)}
+.pj-story .pj-when{margin-bottom:.8rem}
+.pj-story img{display:block;width:100%;border-radius:14px;margin-bottom:1rem}
+.pj-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.pj-step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.2rem}
+.pj-step b{display:block;font-size:.78rem;color:var(--gold);margin-bottom:.4rem;font-weight:500}
+.pj-step p{margin:0;color:var(--ink2);line-height:1.6;font-size:.95rem}
+.pj-step.pj-win p{color:var(--ink)}
+.pj-story .pj-links{margin-top:1rem}
+
+@media(max-width:800px){
+  .pj-story{grid-template-columns:minmax(0,1fr);gap:1rem}
+  .pj-steps{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){
+  .pj-inner{transition:none;transform:none!important}
+  .pj-back{transform:none;opacity:0;transition:none}
+  .pj-card.flip .pj-back,.pj-card:focus-within .pj-back{opacity:1}
+  @media(hover:hover){.pj-card:hover .pj-back{opacity:1}}
+}

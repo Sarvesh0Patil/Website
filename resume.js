@@ -6,7 +6,8 @@
 
   /* ── Project cards from projects.json ──
      To add a project, add one entry to projects.json with:
-     title, problem, what_i_did, result, tech (list), repo (link or ""), image (path or "") */
+     title, when, featured (true shows it on the Resume page too), problem, what_i_did, result,
+     tech (list), repo (link or ""), image (path or "") */
   var list = document.getElementById('projectList');
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -28,7 +29,7 @@
   if (list) {
     fetch('projects.json')
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-      .then(function (items) { list.innerHTML = items.map(card).join(''); watch(list.querySelectorAll('.rv-in')); })
+      .then(function (items) { var f = items.filter(function (p) { return p.featured; }); list.innerHTML = (f.length ? f : items).map(card).join(''); watch(list.querySelectorAll('.rv-in')); })
       .catch(function () { list.innerHTML = '<p class="rv-muted">Projects could not load. See the <a href="projects.html">Projects page</a>.</p>'; });
   }
 
