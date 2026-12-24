@@ -12,176 +12,61 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Travels — Sarvesh Patil</title>
-<meta name="description" content="Sarvesh Patil's travel journal — 7 countries, skydiving in Portugal, hiking the Swiss Alps, and more.">
+<meta name="description" content="Sarvesh Patil's travels: a scroll-through map of 7 countries, from home in India to a semester across Europe, Feb to June 2026.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="travels.css">
 </head>
-<body>
+<body class="tv">
 
 <div id="scroll-progress"></div>
 
 <div class="page-section">
-  <div class="travel-hero">
-    <p class="t-eyebrow">Around the world</p>
-    <h1 class="t-title">Where I've<br><em>wandered.</em></h1>
-    <p class="t-sub">From the beaches of Goa to skydiving over Portugal — a living record of places, moments, and stories in between.</p>
-    <div class="t-stats">
-      <div><div class="t-stat-num">7</div><div class="t-stat-label">Countries</div></div>
-      <div><div class="t-stat-num">4</div><div class="t-stat-label">Continents</div></div>
-      <div><div class="t-stat-num">20</div><div class="t-stat-label">Years old</div></div>
+  <header class="tv-hero">
+    <div class="tv-wrap">
+      <p class="tv-kicker">Travels</p>
+      <h1 class="tv-title">Where I've <em>wandered.</em></h1>
+      <p class="tv-sub">India is home. Europe was February to June 2026, during my ETH Zurich exchange. Scroll to walk the trail; tap a landmark to see the photos.</p>
+      <ul class="tv-stats">
+        <li><b>7</b><span>countries</span></li>
+        <li><b id="placeCount">12</b><span>places on the map</span></li>
+        <li><b>Feb – Jun 2026</b><span>in Europe</span></li>
+      </ul>
     </div>
-  </div>
+  </header>
 
-  <!-- Country blocks -->
-  <div style="max-width:720px;margin:0 auto;padding:0 3rem 6rem;display:flex;flex-direction:column;gap:1.5rem;">
-
-    <div class="sec-divider" style="margin-bottom:0;"><div class="sec-div-line"></div><span class="sec-div-label">Country stories</span><div class="sec-div-line"></div></div>
-
-<!-- Travel blocks -->
-
-    <!-- India -->
-    <div style="background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:2rem;">
-      <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:1rem;">
-        <div>
-          <p style="font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:.4rem;">🇮🇳 · Home</p>
-          <h3 style="font-size:1.2rem;font-weight:700;color:var(--ink);margin:0 0 .5rem;">India</h3>
-          <div style="display:flex;flex-wrap:wrap;gap:5px;">
-            <span class="proj-tag">Mumbai</span><span class="proj-tag">Goa</span><span class="proj-tag">Beaches</span><span class="proj-tag">IIT Bombay</span>
-          </div>
+  <!-- Scroll-driven map: the stage stays pinned while the trail walks on -->
+  <section class="tv-trip" id="trip" aria-label="Travel map">
+    <div class="tv-stage">
+      <div class="tv-map" id="map">
+        <svg class="tv-svg" id="mapSvg" viewBox="0 0 1000 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+        <div class="tv-marks" id="marks"></div>
+        <div class="tv-home" id="home">
+          <span class="tv-home-k">Home</span>
+          <b>Mumbai, India</b>
         </div>
       </div>
-      <p style="font-size:.92rem;color:var(--ink2);line-height:1.7;margin:0 0 .75rem;">India isn't just where I was born — it's the lens through which I see the world. Growing up navigating the chaos of Mumbai shaped a certain kind of resilience in me.</p>
-      <p style="font-size:.92rem;color:var(--ink2);line-height:1.7;margin:0 0 .75rem;">Studying at IIT Bombay has been one of the great privileges of my life. The institute sits on the edge of Powai Lake, and there's something quietly magical about cycling past flamingos on your way to a thermodynamics lecture.</p>
-      <p style="font-size:.92rem;color:var(--ink2);line-height:1.7;margin:0;">The food, the festivals, the languages — India is twenty countries in one.</p>
-      <!-- Photos: add <img> tags below when available -->
-      <!-- <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:1.25rem;">
-        <img loading="lazy" decoding="async" src="assets/travel/India/1.jpeg" alt="India" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;">
-      </div> -->
+      <aside class="tv-card" id="card" aria-live="polite"></aside>
+      <div class="tv-bar"><i id="bar"></i></div>
     </div>
+  </section>
 
-    <!-- Switzerland -->
-    <div style="background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:2rem;">
-      <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:1rem;">
-        <div>
-          <p style="font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:.4rem;">🇨🇭 · 2026 — Exchange</p>
-          <h3 style="font-size:1.2rem;font-weight:700;color:var(--ink);margin:0 0 .5rem;">Switzerland</h3>
-          <div style="display:flex;flex-wrap:wrap;gap:5px;">
-            <span class="proj-tag">ETH Zürich</span><span class="proj-tag">Alps</span><span class="proj-tag">Hiking</span><span class="proj-tag">Lakes</span>
-          </div>
-        </div>
-      </div>
-      <p style="font-size:.92rem;color:var(--ink2);line-height:1.7;margin:0 0 .75rem;">Coming to ETH Zürich for my semester exchange was a dream I hadn't quite let myself believe in. The city feels almost impossibly beautiful — trams, cobblestone lanes, and mountains on the horizon.</p>
-      <p style="font-size:.92rem;color:var(--ink2);line-height:1.7;margin:0;">The academic culture here is serious and rigorous in a way that pushes you. On weekends I'd escape into the Alps — hiking above the clouds, looking down at valleys that look like they were painted.</p>
-      <!-- Photos: add <img> tags below when available -->
-      <!-- <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:1.25rem;">
-        <img loading="lazy" decoding="async" src="assets/travel/Switzerland/1.jpeg" alt="Switzerland" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;">
-      </div> -->
+  <!-- Every place as a list: works without scrolling effects and with reduced motion -->
+  <section class="tv-sec" aria-labelledby="allTitle">
+    <div class="tv-wrap">
+      <h2 class="tv-h2" id="allTitle">All the places</h2>
+      <div class="tv-list" id="placeList"></div>
     </div>
+  </section>
 
-    <!-- France -->
-    <div style="background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:2rem;">
-      <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:1rem;">
-        <div>
-          <p style="font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:.4rem;">🇫🇷 · 2024</p>
-          <h3 style="font-size:1.2rem;font-weight:700;color:var(--ink);margin:0 0 .5rem;">France</h3>
-          <div style="display:flex;flex-wrap:wrap;gap:5px;">
-            <span class="proj-tag">Paris</span><span class="proj-tag">Louvre</span><span class="proj-tag">Cuisine</span><span class="proj-tag">Architecture</span>
-          </div>
-        </div>
-      </div>
-      <p style="font-size:.92rem;color:var(--ink2);line-height:1.7;margin:0 0 .75rem;">Every cliché about Paris is true, and none of it prepares you for the actual thing. I visited on a long weekend from Zürich — just three days, but each felt stretched with experience.</p>
-      <p style="font-size:.92rem;color:var(--ink2);line-height:1.7;margin:0;">The Louvre is overwhelming in the best sense. What I didn't expect was how much I'd love the everyday Paris — the cafés, the bouquinistes along the Seine, the way people linger over meals.</p>
-      <!-- Photos: add <img> tags below when available -->
-      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:1.25rem;">
-        <img loading="lazy" decoding="async" src="assets/travel/France/1.jpg" alt="France" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;">
-        <img loading="lazy" decoding="async" src="assets/travel/France/2.jpg" alt="France" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;">
-        <img loading="lazy" decoding="async" src="assets/travel/France/3.jpg" alt="France" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;">
-      </div>
+  <!-- Photo fan -->
+  <div class="tv-fan" id="fan" hidden>
+    <div class="tv-fan-in" role="dialog" aria-modal="true" aria-labelledby="fanTitle">
+      <button class="tv-fan-x" id="fanClose" type="button" aria-label="Close photos">×</button>
+      <h3 id="fanTitle"></h3>
+      <div class="tv-fan-photos" id="fanPhotos"></div>
     </div>
-
-    <!-- Italy -->
-    <div style="background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:2rem;">
-      <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:1rem;">
-        <div>
-          <p style="font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:.4rem;">🇮🇹 · 2024</p>
-          <h3 style="font-size:1.2rem;font-weight:700;color:var(--ink);margin:0 0 .5rem;">Italy</h3>
-          <div style="display:flex;flex-wrap:wrap;gap:5px;">
-            <span class="proj-tag">Rome</span><span class="proj-tag">Venice</span><span class="proj-tag">Pasta</span><span class="proj-tag">History</span>
-          </div>
-        </div>
-      </div>
-      <p style="font-size:.92rem;color:var(--ink2);line-height:1.7;margin:0 0 .75rem;">Italy hit different. The Colosseum is genuinely staggering in person — photographs don't capture the scale. Venice was surreal: a city with no cars, just water and stone and light bouncing off everything.</p>
-      <p style="font-size:.92rem;color:var(--ink2);line-height:1.7;margin:0;">I got genuinely lost in the Venetian alleyways and it was the best kind of lost. And the food — I had not had good pasta before Italy.</p>
-      <!-- Photos: add <img> tags below when available -->
-      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:1.25rem;">
-        <img loading="lazy" decoding="async" src="assets/travel/Italy/Italy1.jpg" alt="Italy" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;">
-        <img loading="lazy" decoding="async" src="assets/travel/Italy/Italy2.jpg" alt="Italy" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;">
-        <img loading="lazy" decoding="async" src="assets/travel/Italy/Italy3.jpg" alt="Italy" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;">
-        <img loading="lazy" decoding="async" src="assets/travel/Italy/Italy4.jpg" alt="Italy" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;">
-      </div>
-    </div>
-
-    <!-- Spain -->
-    <div style="background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:2rem;">
-      <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:1rem;">
-        <div>
-          <p style="font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:.4rem;">🇪🇸 · 2024</p>
-          <h3 style="font-size:1.2rem;font-weight:700;color:var(--ink);margin:0 0 .5rem;">Spain</h3>
-          <div style="display:flex;flex-wrap:wrap;gap:5px;">
-            <span class="proj-tag">Barcelona</span><span class="proj-tag">Sagrada Família</span><span class="proj-tag">Tapas</span><span class="proj-tag">Gaudí</span>
-          </div>
-        </div>
-      </div>
-      <p style="font-size:.92rem;color:var(--ink2);line-height:1.7;margin:0 0 .75rem;">Standing inside the Sagrada Família was one of the most disorienting and beautiful experiences of my life. The light through the stained glass turns the interior into something otherworldly.</p>
-      <p style="font-size:.92rem;color:var(--ink2);line-height:1.7;margin:0 0 .75rem;">Spanish culture runs on a different clock — dinner at 10pm, tapas until midnight. As someone from India, I felt immediately at home. Barcelona rewards slow wandering.</p>
-      <!-- Photos -->
-      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:1.25rem;">
-        <img loading="lazy" decoding="async" src="assets/travel/Spain/spain1.jpeg" alt="Spain 1" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;">
-        <img loading="lazy" decoding="async" src="assets/travel/Spain/Spain2.jpg" alt="Spain 2" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;">
-      </div>
-    </div>
-
-    <!-- Portugal -->
-    <div style="background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:2rem;">
-      <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:1rem;">
-        <div>
-          <p style="font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:.4rem;">🇵🇹 · 2024</p>
-          <h3 style="font-size:1.2rem;font-weight:700;color:var(--ink);margin:0 0 .5rem;">Portugal</h3>
-          <div style="display:flex;flex-wrap:wrap;gap:5px;">
-            <span class="proj-tag">Lisbon</span><span class="proj-tag">Sintra</span><span class="proj-tag">Skydiving</span><span class="proj-tag">Fado</span>
-          </div>
-        </div>
-      </div>
-      <p style="font-size:.92rem;color:var(--ink2);line-height:1.7;margin:0 0 .75rem;">Portugal felt like Europe's best-kept secret. And yes — I went skydiving here. Jumping out of a plane above the Atlantic coast at 14,000 feet is something I will never forget.</p>
-      <p style="font-size:.92rem;color:var(--ink2);line-height:1.7;margin:0;">Sintra was a revelation — fairytale palaces draped across forested hills. I heard fado music live one evening in a small Alfama restaurant. It's music of longing, and it lodged somewhere deep.</p>
-      <!-- Photos: add <img> tags below when available -->
-      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:1.25rem;">
-        <img loading="lazy" decoding="async" src="assets/travel/Portugal/Portugal1.jpg" alt="Portugal" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;">
-        <img loading="lazy" decoding="async" src="assets/travel/Portugal/Portugal2.jpg" alt="Portugal" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;">
-        <img loading="lazy" decoding="async" src="assets/travel/Portugal/Portugal3.jpg" alt="Portugal" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;">
-      </div> 
-    </div>
-
-    <!-- Germany -->
-    <div style="background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:2rem;">
-      <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:1rem;">
-        <div>
-          <p style="font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:.4rem;">🇩🇪 · 2024</p>
-          <h3 style="font-size:1.2rem;font-weight:700;color:var(--ink);margin:0 0 .5rem;">Germany</h3>
-          <div style="display:flex;flex-wrap:wrap;gap:5px;">
-            <span class="proj-tag">Munich</span><span class="proj-tag">Berlin</span><span class="proj-tag">Beer Gardens</span><span class="proj-tag">History</span>
-          </div>
-        </div>
-      </div>
-      <p style="font-size:.92rem;color:var(--ink2);line-height:1.7;margin:0 0 .75rem;">Germany has two faces and I got to see both. Munich is warm and convivial — the English Garden vast and somehow feeling like a secret. The beer gardens have a communal spirit I found genuinely lovely.</p>
-      <p style="font-size:.92rem;color:var(--ink2);line-height:1.7;margin:0;">Berlin is something else. The weight of 20th century history presses on every corner. The Holocaust Memorial, Checkpoint Charlie — history here is physical and present, demanding engagement.</p>
-      <!-- Photos: add <img> tags below when available -->
-      <!-- <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:1.25rem;">
-        <img loading="lazy" decoding="async" src="assets/travel/Germany/1.jpeg" alt="Germany" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;">
-      </div> -->
-    </div>
-
   </div>
 
   <footer>
@@ -193,10 +78,11 @@
       <a href="resources.html">Resources</a>
       <a href="contact.html">Contact</a>
     </div>
-    <div class="footer-copy">© 2025 · IIT Bombay · ETH Zürich</div>
+    <div class="footer-copy">© <span id="year">2026</span> · IIT Bombay · ETH Zürich</div>
   </footer>
 </div><!-- end page -->
 
 <script src="nav.js"></script>
+<script src="travels.js"></script>
 </body>
 </html>
