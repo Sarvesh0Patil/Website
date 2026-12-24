@@ -20,7 +20,9 @@
 .tv-svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .tv-sea-lines{stroke:rgba(201,151,74,.06);stroke-width:1;fill:none}
 .tv-grid{stroke:rgba(201,151,74,.08);stroke-width:1;fill:none;stroke-dasharray:2 6}
-.tv-land{fill:var(--land);stroke:var(--ink-map);stroke-width:1.4;stroke-linejoin:round}
+.tv-land{fill:var(--land);stroke:var(--ink-map);stroke-width:.9;stroke-linejoin:round}
+.tv-lake{fill:var(--sea);stroke:var(--ink-map);stroke-width:.5}
+.tv-border{fill:none;stroke:rgba(201,151,74,.28);stroke-width:.7;stroke-linejoin:round;stroke-dasharray:3 2}
 .tv-land-glow{fill:none;stroke:rgba(201,151,74,.12);stroke-width:7;stroke-linejoin:round}
 .tv-label{font:italic 15px var(--serif);fill:rgba(201,151,74,.35);letter-spacing:.2em}
 .tv-cart{font:italic 22px var(--serif);fill:rgba(240,237,232,.5)}
@@ -87,6 +89,20 @@
 .tv-fan-photos figure:hover{z-index:9}
 .tv-fan-x{position:absolute;top:-8px;right:0;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--dark-section);color:var(--ink);font-size:1.5rem;cursor:pointer}
 
+/* a city's photos rise out of its spot on the map */
+.tv-pop{position:absolute;z-index:6;padding:0;border:0;background:none;color:var(--ink);cursor:pointer;text-align:left;
+  transform:translate(-50%,-50%) translate(var(--dx,0),var(--dy,0)) scale(.06);opacity:0;
+  transition:transform .7s cubic-bezier(.2,.9,.25,1),opacity .35s;will-change:transform}
+.tv-pop.in{transform:translate(-50%,-50%) scale(1);opacity:1}
+.tv-pop-stack{position:relative;display:block;aspect-ratio:4/3}
+.tv-pop-stack img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:4px;border:3px solid #F0EDE8;box-shadow:0 18px 40px rgba(0,0,0,.65)}
+.tv-pop-stack .p1{transform:rotate(-6deg) translate(-6%,3%) scale(.9)}
+.tv-pop-stack .p2{transform:rotate(7deg) translate(7%,4%) scale(.88)}
+.tv-pop-cap{display:flex;justify-content:space-between;align-items:baseline;gap:.6rem;margin-top:.55rem;font-size:.8rem}
+.tv-pop-cap b{font:italic 400 1.15rem var(--serif);color:var(--ink)}
+.tv-pop-cap i{font-style:normal;color:var(--ink2)}
+.tv-pop:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+
 /* phones: map on top, card below */
 @media(max-width:820px){
   .tv-trip{height:1000vh}
@@ -103,6 +119,6 @@
 .tv-static .tv-stage{position:relative;top:0;height:min(80vh,720px)}
 .tv-static .tv-lm,.tv-static .tv-fan-photos figure,.tv-static .tv-card-in{transition:none;animation:none}
 @media(prefers-reduced-motion:reduce){
-  .tv-lm,.tv-fan-photos figure,.tv-name{transition:none}
+  .tv-lm,.tv-fan-photos figure,.tv-name,.tv-pop{transition:none}
   .tv-card-in{animation:none}
 }

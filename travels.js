@@ -24,7 +24,7 @@
     { name: 'Madrid', country: 'Spain', lon: -3.70, lat: 40.42, mark: 'crown',
       line: 'Rowing boats on the lake in Retiro Park, and royal treasures.',
       photos: ['assets/travel/Spain/Spain1.jpg', 'assets/travel/Spain/Spain2.jpg'] },
-    { name: 'Spanish coast', country: 'Spain', lon: -0.9, lat: 38.9, mark: 'coast',
+    { name: 'Spanish coast', country: 'Spain', lon: -0.45, lat: 39.1, mark: 'coast',
       line: 'Spanish culture runs on a different clock: dinner at 10 pm, tapas until midnight.',
       photos: ['assets/travel/Spain/spain1.jpeg', 'assets/me.jpg'] },
     { name: 'Barcelona', country: 'Spain', lon: 2.17, lat: 41.39, mark: 'sagrada',
@@ -68,30 +68,25 @@
     });
   }
 
-  /* Map projection: lon -11..17, lat 36.5..54.5 onto a 1000 x 700 sheet */
-  function xy(lon, lat) { return [(lon + 11) / 28 * 1000, (54.5 - lat) / 18 * 700]; }
-  function poly(pts) { return 'M' + pts.map(function (p) { var q = xy(p[0], p[1]); return q[0].toFixed(1) + ',' + q[1].toFixed(1); }).join('L') + 'Z'; }
-
-  /* Rough coastlines, hand-traced for an old-map feel */
-  var LAND = [
-    [[-9.3,43.2],[-8,43.7],[-4.5,43.4],[-1.8,43.4],[-1.2,44.7],[-1.2,46.2],[-2.5,47.3],[-4.6,47.9],[-4.5,48.6],[-1.6,48.7],[-1.3,49.7],[0.2,49.7],[1.6,50.9],[3,51.3],[4.2,52],[4.8,53.2],[7,53.6],[8.6,53.9],[9.8,54.6],[18,54.6],[18,43],[17,43],[16,43.5],[15.2,44.3],[14.5,45.3],[13.6,45.7],[12.3,45.4],[12.4,44.2],[13.6,43.5],[14.7,42.1],[16,41.5],[17.2,40.9],[18.5,40.2],[18.4,39.8],[17.1,40.4],[16.6,38.4],[15.7,37.9],[15.6,38.3],[16.1,38.8],[15.6,40.1],[14.9,40.3],[14,40.8],[13,41.3],[12.1,41.9],[11.1,42.4],[10.5,43],[10.2,43.9],[8.8,44.4],[7.5,43.8],[6.6,43.1],[5,43.4],[4,43.5],[3.1,43.1],[3.2,42.4],[3.3,41.9],[0.8,41],[-0.3,39.5],[0.2,38.7],[-0.7,37.6],[-2.1,36.7],[-4.4,36.7],[-5.6,36],[-6.3,36.8],[-7.4,37.2],[-8.9,37],[-8.8,38.7],[-9.5,38.8],[-8.9,40.2],[-8.7,41.9]],
-    [[8.4,41.2],[9.8,41.1],[9.7,39.2],[8.5,38.9],[8.4,40.4]],
-    [[9.4,43],[9.6,42.1],[9.2,41.4],[8.6,41.9],[8.7,42.6]],
-    [[12.4,38.1],[15.6,38.3],[15.1,36.7],[12.6,37.6]],
-    [[-5.7,50],[1.4,51.2],[1.7,52.7],[0.2,53.5],[-0.4,54.6],[-3.4,54.6],[-3,53.3],[-4.6,52.8],[-5.3,51.7],[-3,51.4]],
-    [[-11,54.6],[-6,54.6],[-6,53.4],[-6.3,52.2],[-8.5,51.6],[-10.3,51.8],[-10,53.4],[-11,54]],
-    [[-6.2,36.5],[-5.4,35.9],[-2,35.1],[1,36.5]]
-  ];
+  /* Map projection: Mercator, lon -15..25, lat 35.6..55, on a 1000 x 700 sheet (matches travels-map.js) */
+  var LON0 = -15, S = 1000 / (40 * Math.PI / 180);
+  function my(lat) { return Math.log(Math.tan(Math.PI / 4 + lat * Math.PI / 360)); }
+  var YT = my(55);
+  function xy(lon, lat) { return [(lon - LON0) * Math.PI / 180 * S, (YT - my(lat)) * S]; }
 
   /* Draw the sheet */
-  var g = '<defs><radialGradient id="vig" cx="50%" cy="45%" r="75%"><stop offset="60%" stop-color="#000" stop-opacity="0"/><stop offset="100%" stop-color="#000" stop-opacity=".65"/></radialGradient></defs>';
+  var g = '<defs><radialGradient id="vig" cx="50%" cy="45%" r="75%"><stop offset="60%" stop-color="#000" stop-opacity="0"/><stop offset="100%" stop-color="#000" stop-opacity=".65"/></radialGradient>' +
+    '<linearGradient id="fx" x2="1"><stop offset="0" stop-color="#000"/><stop offset=".06" stop-color="#fff"/><stop offset=".94" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>' +
+    '<linearGradient id="fy" x2="0" y2="1"><stop offset="0" stop-color="#000"/><stop offset=".07" stop-color="#fff"/><stop offset=".93" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>' +
+    '<mask id="edgeY"><rect width="1000" height="700" fill="url(#fy)"/></mask><mask id="edge"><rect width="1000" height="700" fill="url(#fx)" mask="url(#edgeY)"/></mask></defs>';
   for (var sy = 20; sy < 700; sy += 22) g += '<path class="tv-sea-lines" d="M0 ' + sy + ' q 25 -4 50 0 t 50 0 t 50 0 t 50 0 t 50 0 t 50 0 t 50 0 t 50 0 t 50 0 t 50 0 t 50 0 t 50 0 t 50 0 t 50 0 t 50 0 t 50 0 t 50 0 t 50 0 t 50 0 t 50 0"/>';
-  for (var lo = -10; lo <= 15; lo += 5) { var gx = xy(lo, 0)[0]; g += '<path class="tv-grid" d="M' + gx + ' 0V700"/>'; }
-  for (var la = 38; la <= 54; la += 4) { var gy = xy(0, la)[1]; g += '<path class="tv-grid" d="M0 ' + gy + 'H1000"/>'; }
-  LAND.forEach(function (p) { var d = poly(p); g += '<path class="tv-land-glow" d="' + d + '"/><path class="tv-land" d="' + d + '"/>'; });
-  g += '<text class="tv-label" x="70" y="470">ATLANTIC</text><text class="tv-label" x="560" y="640">MEDITERRANEAN</text>';
-  g += '<text class="tv-cart" x="36" y="56">Sarvesh\'s Europe</text><text class="tv-cart-s" x="36" y="78">FEB – JUN 2026 · ETH ZURICH EXCHANGE</text>';
-  g += '<g transform="translate(930 90)" opacity=".5"><circle r="30" fill="none" stroke="#C9974A"/><path d="M0-40 6 0 0 40-6 0Z" fill="#C9974A"/><path d="M-40 0 0 5 40 0 0-5Z" fill="#C9974A" opacity=".5"/><text y="-46" text-anchor="middle" class="tv-cart-s">N</text></g>';
+  for (var lo = -10; lo <= 20; lo += 5) { var gx = xy(lo, 0)[0]; g += '<path class="tv-grid" d="M' + gx + ' 0V700"/>'; }
+  for (var la = 40; la <= 52; la += 4) { var gy = xy(0, la)[1]; g += '<path class="tv-grid" d="M0 ' + gy + 'H1000"/>'; }
+  var M = window.TV_MAP || { land: '', lakes: '', borders: '' };
+  g += '<g mask="url(#edge)"><path class="tv-land-glow" d="' + M.land + '"/><path class="tv-land" d="' + M.land + '"/><path class="tv-lake" d="' + M.lakes + '"/><path class="tv-border" d="' + M.borders + '"/></g>';
+  g += '<text class="tv-label" x="34" y="380">ATLANTIC</text><text class="tv-label" x="440" y="615">MEDITERRANEAN</text>';
+  g += '<text class="tv-cart" x="392" y="44">Sarvesh\'s Europe</text><text class="tv-cart-s" x="392" y="66">FEB – JUN 2026 · ETH ZURICH EXCHANGE</text>';
+  g += '<g transform="translate(62 636)" opacity=".5"><circle r="30" fill="none" stroke="#C9974A"/><path d="M0-40 6 0 0 40-6 0Z" fill="#C9974A"/><path d="M-40 0 0 5 40 0 0-5Z" fill="#C9974A" opacity=".5"/><text y="-46" text-anchor="middle" class="tv-cart-s">N</text></g>';
 
   /* Trail: from home (off the sheet, bottom right) through every place, in loose curves */
   var pts = [[1040, 760]].concat(PLACES.map(function (p) { return xy(p.lon, p.lat); }));
@@ -136,6 +131,69 @@
     return '<button class="tv-mark" type="button" data-i="' + i + '" style="left:' + (q[0] / 10) + '%;top:' + (q[1] / 7) + '%" aria-label="' + esc(p.name) + ', ' + esc(p.country) + (p.photos.length ? ': show photos' : '') + '">' + lm(p.mark) + '<span class="tv-name">' + esc(p.name) + '</span></button>';
   }).join('');
   var markEls = [].slice.call(document.querySelectorAll('.tv-mark'));
+
+  /* Keep landmarks pinned to their spot on the map sheet at any screen size */
+  var mapBox = $('map'), view = { k: 1, ox: 0, oy: 0, w: 1000, h: 700 };
+  function layout() {
+    var w = mapBox.clientWidth, h = mapBox.clientHeight, k = Math.min(w / 1000, h / 700);
+    view = { k: k, ox: (w - 1000 * k) / 2, oy: (h - 700 * k) / 2, w: w, h: h };
+    markEls.forEach(function (m, i) {
+      var q = xy(PLACES[i].lon, PLACES[i].lat);
+      m.style.left = (view.ox + q[0] * k) + 'px';
+      m.style.top = (view.oy + q[1] * k) + 'px';
+    });
+  }
+  function toPx(i) { var q = xy(PLACES[i].lon, PLACES[i].lat); return [view.ox + q[0] * view.k, view.oy + q[1] * view.k]; }
+  layout();
+  window.addEventListener('resize', function () { layout(); if (popEl) placePop(popEl, popFor, true); });
+
+  /* Photos rise out of a city when the walker reaches it, into open space on the map */
+  var popEl = null, popFor = -1, popTimer = 0;
+  function placePop(el, i, now) {
+    var c = toPx(i), w = view.w, h = view.h, portrait = w < h * 0.95;
+    var pw = Math.min(portrait ? w * 0.62 : w * 0.42, 440), ph = pw * 0.78 + 34;
+    var tx, ty;
+    if (portrait) {
+      tx = w / 2;
+      ty = c[1] > h / 2 ? Math.max(ph / 2 + 10, view.oy / 2) : Math.min(h - ph / 2 - 10, h - view.oy / 2);
+      if (Math.abs(ty - c[1]) < ph / 2 + 30) ty = c[1] > h / 2 ? ph / 2 + 10 : h - ph / 2 - 10;
+    } else {
+      tx = c[0] > w / 2 ? Math.max(pw / 2 + 16, c[0] - pw / 2 - 90) : Math.min(w - pw / 2 - 16, c[0] + pw / 2 + 90);
+      ty = Math.max(ph / 2 + 16, Math.min(h - ph / 2 - 16, c[1]));
+    }
+    el.style.width = pw + 'px';
+    el.style.left = tx + 'px'; el.style.top = ty + 'px';
+    el.style.setProperty('--dx', (c[0] - tx) + 'px');
+    el.style.setProperty('--dy', (c[1] - ty) + 'px');
+    if (now) el.classList.add('in');
+  }
+  function hidePop() {
+    clearTimeout(popTimer);
+    if (!popEl) return;
+    var el = popEl; popEl = null; popFor = -1;
+    el.classList.remove('in');
+    setTimeout(function () { el.remove(); }, 600);
+  }
+  function showPop(i) {
+    hidePop();
+    var p = PLACES[i];
+    if (!p || !p.photos.length) return;
+    popTimer = setTimeout(function () {
+      var el = document.createElement('button');
+      el.type = 'button'; el.className = 'tv-pop';
+      el.setAttribute('aria-label', 'Open the photos from ' + p.name);
+      el.innerHTML = '<span class="tv-pop-stack">' + p.photos.slice(0, 3).map(function (src, j) {
+        return '<img src="' + esc(src) + '" alt="" decoding="async" class="p' + j + '">';
+      }).reverse().join('') + '</span><span class="tv-pop-cap"><b>' + esc(p.name) + '</b>' +
+        (p.photos.length > 1 ? '<i>' + p.photos.length + ' photos · tap to open</i>' : '<i>tap to open</i>') + '</span>';
+      el.addEventListener('click', function () { openFan(i); });
+      mapBox.appendChild(el);
+      placePop(el, i, false);
+      popEl = el; popFor = i;
+      el.getBoundingClientRect();
+      requestAnimationFrame(function () { el.classList.add('in'); });
+    }, 280);
+  }
   $('home').insertAdjacentHTML('afterbegin', '<span class="tv-lm" style="width:34px;float:left;margin-right:8px;transform:none;opacity:1"><svg viewBox="0 0 64 80">' + MARKS.gateway + '</svg></span>');
 
   /* Side card and list */
@@ -189,6 +247,7 @@
     current = i;
     card.innerHTML = i < 0 ? cardHtml(HOME, -1) : cardHtml(PLACES[i], i);
     markEls.forEach(function (m, j) { m.classList.toggle('now', j === i); });
+    if (canAnimate) showPop(i);
   }
   function setProgress(t) {
     var len = L * t;
