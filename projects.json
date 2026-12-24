@@ -1,0 +1,29 @@
+[
+  {
+    "title": "Finite element solver for steel frames",
+    "problem": "Analysing a steel frame by hand took about 1.5 hours per design, which made it slow to compare options.",
+    "what_i_did": "Coded a finite element solver in Python for a 21-degree-of-freedom frame during my ETH Zurich exchange.",
+    "result": "Cut frame analysis from 1.5 hours to under 1 second.",
+    "tech": ["Python", "NumPy", "Finite element method"],
+    "repo": "",
+    "image": ""
+  },
+  {
+    "title": "Predictive maintenance for a chemical plant",
+    "problem": "Equipment faults and inefficient settings were hurting plant efficiency and reliability.",
+    "what_i_did": "Cleaned a 200-parameter dataset, handled multicollinearity, and trained a model that flags abnormal vibration early.",
+    "result": "Raised plant efficiency by 4% and enabled condition-based maintenance of critical equipment.",
+    "tech": ["Python", "Predictive modelling", "Data cleaning"],
+    "repo": "",
+    "image": ""
+  },
+  {
+    "title": "Project Agastya: reusable rocket",
+    "problem": "The team needed a reusable test rocket to check its motor, avionics and ejection system.",
+    "what_i_did": "Built and tested a passively stabilised rocket, running ANSYS and SolidWorks shear and buckling simulations to balance strength and weight.",
+    "result": "Reached 9,200 ft at Mach 0.74 with under 10% apogee error at 10G acceleration.",
+    "tech": ["ANSYS", "SolidWorks", "Structural analysis"],
+    "repo": "",
+    "image": ""
+  }
+]
