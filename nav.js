@@ -149,6 +149,9 @@
     resumeSections.forEach(function (section) { sectionObserver.observe(section); });
   }
 
+  /* Footer year stays current on every page */
+  document.querySelectorAll('.js-year').forEach(function (el) { el.textContent = new Date().getFullYear(); });
+
   var printResumeButton = document.getElementById('resumePrint');
   if (printResumeButton) {
     printResumeButton.addEventListener('click', function () { window.print(); });
