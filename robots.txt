@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /resources/resource_template.html
+Disallow: /resources/resource_template%20copy.html
+
+Sitemap: https://sarveshpatil.in/sitemap.xml

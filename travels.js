@@ -10,28 +10,28 @@
       line: 'Trams, cobblestone lanes, and mountains on the horizon. On weekends I escaped into the Alps.', photos: [] },
     { name: 'Venice & Burano', country: 'Italy', lon: 12.33, lat: 45.44, mark: 'rialto',
       line: 'I got lost in the Venetian alleyways, and it was the best kind of lost.',
-      photos: ['assets/travel/Italy/Italy4.jpg', 'assets/travel/Italy/Italy2.jpg'] },
+      photos: ['assets/travel/Italy/sarvesh-patil-venice.jpg', 'assets/travel/Italy/sarvesh-patil-burano.jpg'] },
     { name: 'Pisa', country: 'Italy', lon: 10.40, lat: 43.72, mark: 'pisa',
-      line: 'The Leaning Tower, in person.', photos: ['assets/travel/Italy/Italy1.jpg'] },
+      line: 'The Leaning Tower, in person.', photos: ['assets/travel/Italy/sarvesh-patil-pisa.jpg'] },
     { name: 'Rome', country: 'Italy', lon: 12.50, lat: 41.90, mark: 'colosseum',
       line: "The Colosseum is staggering in person. Photographs don't capture the scale.",
-      photos: ['assets/travel/Italy/Italy3.jpg'] },
+      photos: ['assets/travel/Italy/sarvesh-patil-rome-colosseum.jpg'] },
     { name: 'Évora', country: 'Portugal', lon: -7.91, lat: 38.57, mark: 'parachute',
       line: 'Skydive Portugal: jumping out of a plane at 14,000 feet is something I will never forget.',
-      photos: ['assets/travel/Portugal/Portugal2.jpg', 'assets/travel/Portugal/Portugal1.jpg'] },
+      photos: ['assets/travel/Portugal/sarvesh-patil-skydive-portugal-2.jpg', 'assets/travel/Portugal/sarvesh-patil-skydive-portugal-1.jpg'] },
     { name: 'Lisbon', country: 'Portugal', lon: -9.14, lat: 38.72, mark: 'belem',
-      line: "Portugal felt like Europe's best-kept secret.", photos: ['assets/travel/Portugal/Portugal3.jpg'] },
+      line: "Portugal felt like Europe's best-kept secret.", photos: ['assets/travel/Portugal/sarvesh-patil-lisbon.jpg'] },
     { name: 'Madrid', country: 'Spain', lon: -3.70, lat: 40.42, mark: 'crown',
       line: 'Rowing boats on the lake in Retiro Park, and royal treasures.',
-      photos: ['assets/travel/Spain/Spain1.jpg', 'assets/travel/Spain/Spain2.jpg'] },
+      photos: ['assets/travel/Spain/sarvesh-patil-madrid-retiro-park.jpg', 'assets/travel/Spain/sarvesh-patil-madrid.jpg'] },
     { name: 'Spanish coast', country: 'Spain', lon: -0.45, lat: 39.1, mark: 'coast',
       line: 'Spanish culture runs on a different clock: dinner at 10 pm, tapas until midnight.',
-      photos: ['assets/travel/Spain/spain1.jpeg', 'assets/me.jpg'] },
+      photos: ['assets/travel/Spain/sarvesh-patil-spanish-coast.jpg', 'assets/travel/Spain/sarvesh-patil-spain-beach.jpg'] },
     { name: 'Barcelona', country: 'Spain', lon: 2.17, lat: 41.39, mark: 'sagrada',
       line: 'Standing inside the Sagrada Família was one of the most disorienting and beautiful experiences of my life.', photos: [] },
     { name: 'Paris', country: 'France', lon: 2.35, lat: 48.86, mark: 'eiffel',
       line: 'Every cliché about Paris is true, and none of it prepares you for the actual thing.',
-      photos: ['assets/travel/France/3.jpg', 'assets/travel/France/2.jpg', 'assets/travel/France/1.jpg'] },
+      photos: ['assets/travel/France/sarvesh-patil-paris-3.jpg', 'assets/travel/France/sarvesh-patil-paris-2.jpg', 'assets/travel/France/sarvesh-patil-paris-1.jpg'] },
     { name: 'Munich', country: 'Germany', lon: 11.58, lat: 48.14, mark: 'domes',
       line: 'The English Garden is vast and somehow feels like a secret.', photos: [] },
     { name: 'Berlin', country: 'Germany', lon: 13.40, lat: 52.52, mark: 'gate',
@@ -183,7 +183,7 @@
       el.type = 'button'; el.className = 'tv-pop';
       el.setAttribute('aria-label', 'Open the photos from ' + p.name);
       el.innerHTML = '<span class="tv-pop-stack">' + p.photos.slice(0, 3).map(function (src, j) {
-        return '<img src="' + esc(src) + '" alt="" decoding="async" class="p' + j + '">';
+        return '<img src="' + esc(src) + '" alt="Sarvesh Patil in ' + esc(p.name) + '" decoding="async" class="p' + j + '">';
       }).reverse().join('') + '</span><span class="tv-pop-cap"><b>' + esc(p.name) + '</b>' +
         (p.photos.length > 1 ? '<i>' + p.photos.length + ' photos · tap to open</i>' : '<i>tap to open</i>') + '</span>';
       el.addEventListener('click', function () { openFan(i); });
@@ -199,7 +199,7 @@
   /* Side card and list */
   function thumbs(p, i) {
     return p.photos.length ? '<div class="tv-thumbs">' + p.photos.map(function (src, j) {
-      return '<button type="button" data-i="' + i + '" aria-label="Open photo ' + (j + 1) + ' from ' + esc(p.name) + '"><img src="' + esc(src) + '" alt="" loading="lazy" decoding="async"></button>';
+      return '<button type="button" data-i="' + i + '" aria-label="Open photo ' + (j + 1) + ' from ' + esc(p.name) + '"><img src="' + esc(src) + '" alt="Sarvesh Patil in ' + esc(p.name) + '" loading="lazy" decoding="async"></button>';
     }).join('') + '</div>' : '<p class="none">Photos from here are coming soon.</p>';
   }
   function cardHtml(p, i) {
@@ -218,7 +218,7 @@
     if (!p || !p.photos.length) return;
     lastFocus = document.activeElement;
     $('fanTitle').textContent = p.name + ', ' + p.country;
-    fanPhotos.innerHTML = p.photos.map(function (src) { return '<figure><img src="' + esc(src) + '" alt="' + esc(p.name) + '"></figure>'; }).join('');
+    fanPhotos.innerHTML = p.photos.map(function (src) { return '<figure><img src="' + esc(src) + '" alt="Sarvesh Patil in ' + esc(p.name) + ', ' + esc(p.country) + '"></figure>'; }).join('');
     fan.hidden = false;
     var figs = fanPhotos.querySelectorAll('figure'), n = figs.length;
     requestAnimationFrame(function () {
