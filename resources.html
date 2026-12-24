@@ -88,6 +88,11 @@
   }
 
   /* ── Resource block hidden state ── */
+  /* ── Cards: "Open resource" button always at the bottom left ── */
+  .res-card { display:flex; flex-direction:column; }
+  .res-head { display:contents; }
+  .res-head > div { order:-1; }
+  .res-open { order:9; align-self:flex-start; margin-top:1rem; min-height:40px; }
   .resource-block { transition: opacity .15s; }
   .resource-block.hidden { display: none; }
 </style>
@@ -125,13 +130,14 @@
 
 <!-- Resource blocks -->
       <!-- Physics Irodov — 48-Day JEE Advanced 2026 Master Plan -->
-      <div style="background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:2rem;">
-        <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;flex-wrap:wrap;">
+      <div class="resource-block" data-category="physics" data-tags="irodov 48 day plan physics jee advanced problems">
+      <div class="res-card" style="background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:2rem;">
+        <div class="res-head" style="display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;flex-wrap:wrap;">
           <div>
             <p style="font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:.5rem;">2026-05-01 · Physics · JEE Advanced</p>
             <h3 style="font-size:1.2rem;font-weight:700;color:var(--ink);margin:0 0 1rem;">Physics Irodov — 48-Day JEE Advanced 2026 Master Plan</h3>
           </div>
-          <a href="https://www.sarveshpatil.in/resources/resource_template copy.html" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:.4rem;background:var(--gold);color:#000;font-size:.78rem;font-weight:700;padding:.45rem 1rem;border-radius:8px;text-decoration:none;white-space:nowrap;flex-shrink:0;">Open resource ↗</a>
+          <a class="res-open" href="https://www.sarveshpatil.in/resources/resource_template copy.html" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:.4rem;background:var(--gold);color:#000;font-size:.78rem;font-weight:700;padding:.45rem 1rem;border-radius:8px;text-decoration:none;white-space:nowrap;flex-shrink:0;">Open resource ↗</a>
         </div>
         <p style="font-size:.92rem;color:var(--ink2);line-height:1.7;margin:0 0 .75rem;">A comprehensive 48-day study plan covering all topics of Irodov's "Problems in General Physics" to prepare for JEE Advanced 2026. Each day features 5 core problems and 1 bonus problem, with a focus on conceptual understanding and problem-solving skills.</p>
         <div style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:.85rem 1rem;">
@@ -139,14 +145,16 @@
         </div>
       </div>
 
+      </div>
       <!-- Maths important formulas -->
-      <div style="background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:2rem;">
-        <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;flex-wrap:wrap;">
+      <div class="resource-block" data-category="maths" data-tags="maths math formulas revision jee advanced interactive">
+      <div class="res-card" style="background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:2rem;">
+        <div class="res-head" style="display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;flex-wrap:wrap;">
           <div>
             <p style="font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:.5rem;">2026-04-18 · MATHS · JEE Advanced</p>
             <h3 style="font-size:1.2rem;font-weight:700;color:var(--ink);margin:0 0 1rem;">Maths important formulas</h3>
           </div>
-          <a href="https://www.sarveshpatil.in/resources/jee-maths-dark.html" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:.4rem;background:var(--gold);color:#000;font-size:.78rem;font-weight:700;padding:.45rem 1rem;border-radius:8px;text-decoration:none;white-space:nowrap;flex-shrink:0;">Open resource ↗</a>
+          <a class="res-open" href="https://www.sarveshpatil.in/resources/jee-maths-dark.html" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:.4rem;background:var(--gold);color:#000;font-size:.78rem;font-weight:700;padding:.45rem 1rem;border-radius:8px;text-decoration:none;white-space:nowrap;flex-shrink:0;">Open resource ↗</a>
         </div>
         <p style="font-size:.92rem;color:var(--ink2);line-height:1.7;margin:0 0 .75rem;">This is interactive page for all students to revise important formulas for JEE maths.</p>
         <div style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:.85rem 1rem;">
@@ -154,30 +162,16 @@
         </div>
       </div>
 
-      <!-- Maths important formulas -->
-      <div style="background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:2rem;">
-        <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;flex-wrap:wrap;">
-          <div>
-            <p style="font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:.5rem;">2026-04-18 · MATHS · JEE Advanced</p>
-            <h3 style="font-size:1.2rem;font-weight:700;color:var(--ink);margin:0 0 1rem;">Maths important formulas</h3>
-          </div>
-          <a href="https://www.sarveshpatil.in/resources/jee-maths-dark.html" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:.4rem;background:var(--gold);color:#000;font-size:.78rem;font-weight:700;padding:.45rem 1rem;border-radius:8px;text-decoration:none;white-space:nowrap;flex-shrink:0;">Open resource ↗</a>
-        </div>
-        <p style="font-size:.92rem;color:var(--ink2);line-height:1.7;margin:0 0 .75rem;">This is interactive page for all students to revise important formulas for JEE maths.</p>
-        <div style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:.85rem 1rem;">
-          <p style="font-size:.82rem;color:var(--ink3);margin:0;">Prepare Well</p>
-        </div>
       </div>
-
       <!-- Physics Mechanics — Formula Revision -->
       <div class="resource-block" data-category="physics" data-tags="mechanics formula revision jee advanced kinematics dynamics">
-        <div style="background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:2rem;">
-          <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;flex-wrap:wrap;">
+        <div class="res-card" style="background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:2rem;">
+          <div class="res-head" style="display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;flex-wrap:wrap;">
             <div>
               <p style="font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:.5rem;">2026-04-09 · Physics · JEE Advanced</p>
               <h3 style="font-size:1.2rem;font-weight:700;color:var(--ink);margin:0 0 1rem;">Physics Mechanics — Formula Revision</h3>
             </div>
-            <a href="https://www.sarveshpatil.in/resources/physics_mechanics_revision.html" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:.4rem;background:var(--gold);color:#000;font-size:.78rem;font-weight:700;padding:.45rem 1rem;border-radius:8px;text-decoration:none;white-space:nowrap;flex-shrink:0;">Open resource ↗</a>
+            <a class="res-open" href="https://www.sarveshpatil.in/resources/physics_mechanics_revision.html" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:.4rem;background:var(--gold);color:#000;font-size:.78rem;font-weight:700;padding:.45rem 1rem;border-radius:8px;text-decoration:none;white-space:nowrap;flex-shrink:0;">Open resource ↗</a>
           </div>
           <p style="font-size:.92rem;color:var(--ink2);line-height:1.7;margin:0 0 .75rem;">This contains all basic formulas without which, you should not go to the exam hall. Each formula is explained with its meaning, real-world examples, visualizations, and common pitfalls to avoid.</p>
           <div style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:.85rem 1rem;">
@@ -188,13 +182,13 @@
 
       <!-- Important reactions from lab manuals -->
       <div class="resource-block" data-category="chemistry" data-tags="reactions lab manual chemical colour change equations jee advanced">
-        <div style="background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:2rem;">
-          <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;flex-wrap:wrap;">
+        <div class="res-card" style="background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:2rem;">
+          <div class="res-head" style="display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;flex-wrap:wrap;">
             <div>
               <p style="font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:.5rem;">2026-04-08 · Chemistry · JEE Advanced</p>
               <h3 style="font-size:1.2rem;font-weight:700;color:var(--ink);margin:0 0 1rem;">Important reactions from lab manuals.</h3>
             </div>
-            <a href="https://www.sarveshpatil.in/resources/chemical_reactions_dark.html" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:.4rem;background:var(--gold);color:#000;font-size:.78rem;font-weight:700;padding:.45rem 1rem;border-radius:8px;text-decoration:none;white-space:nowrap;flex-shrink:0;">Open resource ↗</a>
+            <a class="res-open" href="https://www.sarveshpatil.in/resources/chemical_reactions_dark.html" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:.4rem;background:var(--gold);color:#000;font-size:.78rem;font-weight:700;padding:.45rem 1rem;border-radius:8px;text-decoration:none;white-space:nowrap;flex-shrink:0;">Open resource ↗</a>
           </div>
           <p style="font-size:.92rem;color:var(--ink2);line-height:1.7;margin:0 0 .75rem;">A collection of important chemical reactions encountered in laboratory settings. Each reaction includes a description, balanced equations, and the colour change involved.</p>
           <div style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:.85rem 1rem;">
@@ -205,13 +199,13 @@
 
       <!-- Irodov book solutions -->
       <div class="resource-block" data-category="physics" data-tags="irodov solutions book problems physics jee advanced iit">
-        <div style="background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:2rem;">
-          <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;flex-wrap:wrap;">
+        <div class="res-card" style="background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:2rem;">
+          <div class="res-head" style="display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;flex-wrap:wrap;">
             <div>
               <p style="font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:.5rem;">2026-04-06 · Physics · JEE Advanced</p>
               <h3 style="font-size:1.2rem;font-weight:700;color:var(--ink);margin:0 0 1rem;">Irodov book solutions</h3>
             </div>
-            <a href="https://drive.google.com/drive/folders/1YZfbZHmpPK0yrK_9yr9mDpK7DNfKOdx5?usp=sharing" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:.4rem;background:var(--gold);color:#000;font-size:.78rem;font-weight:700;padding:.45rem 1rem;border-radius:8px;text-decoration:none;white-space:nowrap;flex-shrink:0;">Open resource ↗</a>
+            <a class="res-open" href="https://drive.google.com/drive/folders/1YZfbZHmpPK0yrK_9yr9mDpK7DNfKOdx5?usp=sharing" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:.4rem;background:var(--gold);color:#000;font-size:.78rem;font-weight:700;padding:.45rem 1rem;border-radius:8px;text-decoration:none;white-space:nowrap;flex-shrink:0;">Open resource ↗</a>
           </div>
           <p style="font-size:.92rem;color:var(--ink2);line-height:1.7;margin:0 0 .75rem;">This link contains solution to Irodov problems.</p>
           <div style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:.85rem 1rem;">
@@ -222,13 +216,13 @@
 
       <!-- Irodov problem solutions -->
       <div class="resource-block" data-category="physics" data-tags="irodov problems solutions physics jee advanced iit madras">
-        <div style="background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:2rem;">
-          <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;flex-wrap:wrap;">
+        <div class="res-card" style="background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:2rem;">
+          <div class="res-head" style="display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;flex-wrap:wrap;">
             <div>
               <p style="font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:.5rem;">2026-04-06 · Physics · JEE Advanced</p>
               <h3 style="font-size:1.2rem;font-weight:700;color:var(--ink);margin:0 0 1rem;">Irodov problem solutions</h3>
             </div>
-            <a href="https://drive.google.com/drive/folders/1YZfbZHmpPK0yrK_9yr9mDpK7DNfKOdx5?usp=sharing" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:.4rem;background:var(--gold);color:#000;font-size:.78rem;font-weight:700;padding:.45rem 1rem;border-radius:8px;text-decoration:none;white-space:nowrap;flex-shrink:0;">Open resource ↗</a>
+            <a class="res-open" href="https://drive.google.com/drive/folders/1YZfbZHmpPK0yrK_9yr9mDpK7DNfKOdx5?usp=sharing" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:.4rem;background:var(--gold);color:#000;font-size:.78rem;font-weight:700;padding:.45rem 1rem;border-radius:8px;text-decoration:none;white-space:nowrap;flex-shrink:0;">Open resource ↗</a>
           </div>
           <p style="font-size:.92rem;color:var(--ink2);line-height:1.7;margin:0 0 .75rem;">This folder contains solutions to all Irodov problems.</p>
           <p style="font-size:.92rem;color:var(--ink2);line-height:1.7;margin:0 0 .75rem;">Jai hind!</p>
@@ -240,13 +234,13 @@
 
       <!-- Organic chemistry - My notes -->
       <div class="resource-block" data-category="chemistry" data-tags="organic chemistry notes pdf jee advanced revision reactions mechanisms">
-        <div style="background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:2rem;">
-          <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;flex-wrap:wrap;">
+        <div class="res-card" style="background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:2rem;">
+          <div class="res-head" style="display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;flex-wrap:wrap;">
             <div>
               <p style="font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:.5rem;">2026-04-05 · Chemistry · JEE Advanced</p>
               <h3 style="font-size:1.2rem;font-weight:700;color:var(--ink);margin:0 0 1rem;">Organic chemisty - My notes</h3>
             </div>
-            <a href="https://drive.google.com/drive/folders/1PoCNtCn2WAxpW202xLCYolzFwSEHrdUg?usp=drive_link" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:.4rem;background:var(--gold);color:#000;font-size:.78rem;font-weight:700;padding:.45rem 1rem;border-radius:8px;text-decoration:none;white-space:nowrap;flex-shrink:0;">Open resource ↗</a>
+            <a class="res-open" href="https://drive.google.com/drive/folders/1PoCNtCn2WAxpW202xLCYolzFwSEHrdUg?usp=drive_link" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:.4rem;background:var(--gold);color:#000;font-size:.78rem;font-weight:700;padding:.45rem 1rem;border-radius:8px;text-decoration:none;white-space:nowrap;flex-shrink:0;">Open resource ↗</a>
           </div>
           <p style="font-size:.92rem;color:var(--ink2);line-height:1.7;margin:0 0 .75rem;">This folder contains 10 pdf files. These are my notes.</p>
           <p style="font-size:.92rem;color:var(--ink2);line-height:1.7;margin:0 0 .75rem;">Feel free to use them for JEE advanced revision</p>
@@ -258,13 +252,13 @@
 
       <!-- Inorganic Chemistry Modules -->
       <div class="resource-block" data-category="chemistry" data-tags="inorganic chemistry modules ncert experiments jee advanced lab">
-        <div style="background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:2rem;">
-          <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;flex-wrap:wrap;">
+        <div class="res-card" style="background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:2rem;">
+          <div class="res-head" style="display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;flex-wrap:wrap;">
             <div>
               <p style="font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:.5rem;">Chemistry · JEE Advanced</p>
               <h3 style="font-size:1.2rem;font-weight:700;color:var(--ink);margin:0 0 1rem;">Inorganic Chemistry Modules</h3>
             </div>
-            <a href="https://ncert.nic.in/science-laboratory-manual.php?ln=en" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:.4rem;background:var(--gold);color:#000;font-size:.78rem;font-weight:700;padding:.45rem 1rem;border-radius:8px;text-decoration:none;white-space:nowrap;flex-shrink:0;">Open resource ↗</a>
+            <a class="res-open" href="https://ncert.nic.in/science-laboratory-manual.php?ln=en" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:.4rem;background:var(--gold);color:#000;font-size:.78rem;font-weight:700;padding:.45rem 1rem;border-radius:8px;text-decoration:none;white-space:nowrap;flex-shrink:0;">Open resource ↗</a>
           </div>
           <p style="font-size:.92rem;color:var(--ink2);line-height:1.7;margin:0 0 .75rem;">These are the modules released by NCERT — and IITs are only allowed to set questions based on the experiments which students are supposed to do during 11th and 12th. But the current education system asks us to ignore such experimental work.</p>
           <p style="font-size:.92rem;color:var(--ink2);line-height:1.7;margin:0 0 .75rem;">However, it is of utmost importance to master this for JEE Advanced.</p>
@@ -276,13 +270,13 @@
 
       <!-- Chemicals and Their Colors -->
       <div class="resource-block" data-category="chemistry" data-tags="chemicals colours colors inorganic identification jee advanced">
-        <div style="background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:2rem;">
-          <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;flex-wrap:wrap;">
+        <div class="res-card" style="background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:2rem;">
+          <div class="res-head" style="display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;flex-wrap:wrap;">
             <div>
               <p style="font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:.5rem;">Chemistry · JEE Advanced</p>
               <h3 style="font-size:1.2rem;font-weight:700;color:var(--ink);margin:0 0 1rem;">Chemicals and Their Colors</h3>
             </div>
-            <a href="https://drive.google.com/file/d/1N5Ma2tkdl86aLvOGqTmOiAu0HLWeM42T/view?usp=drive_link" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:.4rem;background:var(--gold);color:#000;font-size:.78rem;font-weight:700;padding:.45rem 1rem;border-radius:8px;text-decoration:none;white-space:nowrap;flex-shrink:0;">Open resource ↗</a>
+            <a class="res-open" href="https://drive.google.com/file/d/1N5Ma2tkdl86aLvOGqTmOiAu0HLWeM42T/view?usp=drive_link" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:.4rem;background:var(--gold);color:#000;font-size:.78rem;font-weight:700;padding:.45rem 1rem;border-radius:8px;text-decoration:none;white-space:nowrap;flex-shrink:0;">Open resource ↗</a>
           </div>
           <p style="font-size:.92rem;color:var(--ink2);line-height:1.7;margin:0 0 .75rem;">This is the summary of chemistry modules.</p>
         </div>
